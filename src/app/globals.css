@@ -1,0 +1,233 @@
+@import "tailwindcss";
+
+/* ============================================================
+   RideShare — Olive/Green Theme
+   ============================================================ */
+
+@theme {
+  /* Olive Green Palette */
+  --color-olive-50: #f7f8f3;
+  --color-olive-100: #eef0e5;
+  --color-olive-200: #dce1cb;
+  --color-olive-300: #c3cba5;
+  --color-olive-400: #a5b27b;
+  --color-olive-500: #8a9a5d;
+  --color-olive-600: #6d7c48;
+  --color-olive-700: #546139;
+  --color-olive-800: #454f30;
+  --color-olive-900: #3a432b;
+  --color-olive-950: #1e2415;
+
+  /* Semantic aliases */
+  --color-primary: #6d7c48;
+  --color-primary-light: #a5b27b;
+  --color-primary-dark: #454f30;
+  --color-accent: #8a9a5d;
+  --color-surface: #ffffff;
+  --color-surface-dark: #1a1d16;
+  --color-muted: #f1f3ec;
+  --color-muted-dark: #2a2e24;
+}
+
+/* ---- Base Styles ---- */
+:root {
+  --bg: #f7f8f3;
+  --fg: #1e2415;
+  --card-bg: #ffffff;
+  --card-border: #dce1cb;
+  --input-bg: #ffffff;
+  --input-border: #c3cba5;
+  --sidebar-bg: #eef0e5;
+}
+
+.dark {
+  --bg: #141710;
+  --fg: #eef0e5;
+  --card-bg: #1e2418;
+  --card-border: #3a432b;
+  --input-bg: #232920;
+  --input-border: #454f30;
+  --sidebar-bg: #1a1d14;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ---- Soft Shadows ---- */
+.shadow-soft {
+  box-shadow: 0 2px 15px -3px rgba(30, 36, 21, 0.08),
+    0 4px 6px -4px rgba(30, 36, 21, 0.05);
+}
+
+.shadow-soft-lg {
+  box-shadow: 0 4px 25px -5px rgba(30, 36, 21, 0.1),
+    0 8px 10px -6px rgba(30, 36, 21, 0.06);
+}
+
+.dark .shadow-soft {
+  box-shadow: 0 2px 15px -3px rgba(0, 0, 0, 0.25),
+    0 4px 6px -4px rgba(0, 0, 0, 0.2);
+}
+
+.dark .shadow-soft-lg {
+  box-shadow: 0 4px 25px -5px rgba(0, 0, 0, 0.35),
+    0 8px 10px -6px rgba(0, 0, 0, 0.25);
+}
+
+/* ---- Card ---- */
+.card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* ---- Input ---- */
+.input-base {
+  background-color: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 12px;
+  padding: 0.625rem 1rem;
+  font-size: 0.9375rem;
+  width: 100%;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease,
+    background-color 0.3s ease;
+  outline: none;
+  color: var(--fg);
+}
+
+.input-base::placeholder {
+  color: #a5b27b;
+}
+
+.input-base:focus {
+  border-color: #6d7c48;
+  box-shadow: 0 0 0 3px rgba(109, 124, 72, 0.15);
+}
+
+.dark .input-base:focus {
+  box-shadow: 0 0 0 3px rgba(109, 124, 72, 0.3);
+}
+
+/* ---- Button Variants ---- */
+.btn-primary {
+  background: linear-gradient(135deg, #6d7c48, #8a9a5d);
+  color: #ffffff;
+  font-weight: 600;
+  padding: 0.625rem 1.5rem;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(109, 124, 72, 0.3);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-secondary {
+  background-color: var(--card-bg);
+  color: #6d7c48;
+  font-weight: 600;
+  padding: 0.625rem 1.5rem;
+  border-radius: 12px;
+  border: 1.5px solid #c3cba5;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-secondary:hover {
+  background-color: #eef0e5;
+  border-color: #6d7c48;
+}
+
+.dark .btn-secondary:hover {
+  background-color: #2a2e24;
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #dc2626, #ef4444);
+  color: #ffffff;
+  font-weight: 600;
+  padding: 0.625rem 1.5rem;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-danger:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+}
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #c3cba5;
+  border-radius: 3px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background-color: #454f30;
+}
+
+/* ---- Leaflet map fixes ---- */
+.leaflet-container {
+  border-radius: 12px;
+  z-index: 1;
+}
+
+/* ---- Animations ---- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.5s ease-out forwards;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.5; }
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
